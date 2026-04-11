@@ -69,10 +69,8 @@ class mainWin(Tk):
         self.current_comm = '0000000000000000' #текущая ком
         self.adr_vvod = 0 #номер ячейки адреса начальной команды 
         self.used_reg_adr = 0 #переменная для определеегия использрвания рег.адр. или нет
-        self.reg_adr_on = 0
         self.adr_int = 0 #номер ячейки адреса обработчика прерывани 
         self.base_vvod = 0 #Значение рег.баз вручно
-        self.reg_base_on = 0
         self.value_akkum = 0 #Значение акк 
         self.value_reg1 = 0 #1-ое cлагаемое
         self.value_reg2 = 0 #2-ое cлагаемое
@@ -593,7 +591,6 @@ class mainWin(Tk):
             if self.reg_adr['state'] == 'normal':
                 self.adr_vvod = int(self.reg_adr.get(), base=2)
                 self.used_reg_adr = 1
-                self.reg_adr_on = 1
                 if self.adr_vvod > 25:
                     mb.showwarning('ОШИБКА ВВОДА', 'ЗНАЧЕНИЕ РЕГ.АДР.\nПРЕВЫШАЕТ ДОПУСТИМОЕ ЗНАЧЕНИЕ')
                     return
@@ -623,6 +620,7 @@ class mainWin(Tk):
             self.btn_reg_adr.configure(state=DISABLED)
             self.shiny_on()
         else:
+            tmp = int(self.reg_base.get(), base=2)
             self.sbros_uualu()
             self.btn_loadBHC['text'] = 'ПОДТВЕРЖДЕНИЕ\nВВОДА'
             self.sbros_BHC.configure(state=NORMAL)
@@ -636,16 +634,11 @@ class mainWin(Tk):
                     self.dan[0][i].configure(font=('Courier',16),bg='#eeeeee',fg='#666666',state='disabled')
             self.program.clear()
             self.mask_prog.clear()
-            if self.reg_adr_on != 0:
-                self.btn_reg_adr['text'] = 'СБРОС\nРег.Адреса'
-                self.reg_adr.configure(font=('Courier',18,'bold'), fg='#aa0000', bg='#fffde7',state="normal")
-                self.reg_adr.insert(0,f'{self.adr_vvod:06b}')
-                self.canv.itemconfig(self.rest_reg_adr, outline='#FF9E30', width=3)#Рамка Рег-А вкл
-                self.canv.itemconfig(self.arr_vvoda_1, fill='#ED9FB9')#Вкл стрелки ввода в РА
-            if self.reg_base_on != 0:
+            if tmp != 0:
                 self.btn_reg_base['text'] = 'СБРОС\nРег.Базы'
                 self.reg_base.configure(font=('Courier',18,'bold'), fg='#aa0000', bg='#fffde7',state="normal")
-                self.reg_base.insert(0, f'{self.base_vvod:04b}')
+                self.reg_base.insert(0, f'{tmp:04b}')
+                self.base_vvod = tmp
                 self.canv.itemconfig(self.rest_reg_base, outline='#FF9E30', width=3)#Рамка Рег-Б вкл
                 self.canv.itemconfig(self.arr_reg_base1, fill='#ED9FB9')#Вкл стрелки ввода в РА
                 self.canv.itemconfig(self.arr_reg_base2, fill='#ED9FB9')#Вкл стрелки ввода в РА
@@ -786,7 +779,7 @@ class mainWin(Tk):
         self.canv.itemconfig(self.rest_r_com,outline='#aaaaaa',width=2)
         self.r_com.configure(text='0000000000000000',font='Courier 20',fg='#666666',bg='#F6F6F6')
         self.canv.itemconfig(self.lin1, fill='#dddddd')
-        self.canv.itemconfig(self.lin1a, fill='#dddddd') 
+        self.canv.itemconfig(self.lin1a, fill='#dddddd')
         self.canv.itemconfig(self.arr_rect23, fill='#dddddd')
         self.canv.itemconfig(self.rect23, outline='#aaaaaa',width=2)
         self.canv.itemconfig(self.arr_r_com, fill='#dddddd')
@@ -875,11 +868,9 @@ class mainWin(Tk):
         for i in range(len(self.nb_takt)):
             self.canv.itemconfig(self.nb_takt[i],fill='#F5F5F5')
     #Сброс Рег.Адр
-    def sbros_ra(self, *args):
-        if len(args) != 0:
-            if args[0] is self.btn_reg_adr:
-                self.adr_vvod = 0
-                self.reg_adr_on = 0
+    def sbros_ra(self):
+        self.adr_vvod = 0
+        self.used_reg_adr = 0
         self.canv.itemconfig(self.arr_sch_com1, fill='#dddddd')
         self.canv.itemconfig(self.arr_vvoda_1, fill='#dddddd')
         self.canv.itemconfig(self.rest_reg_adr, outline='#aaaaaa', width=2)#Рамка Рег-А выкл
@@ -889,11 +880,8 @@ class mainWin(Tk):
         self.reg_adr.insert(0,'000000')  #Заполнение по умолчанию
         self.reg_adr.configure(font='Courier 18',fg='#666666',bg='#F6F6F6',state="readonly")
     #Сброс Рег.Баз
-    def sbros_rb(self, *args):
-        if len(args) != 0:
-            if args[0] is self.btn_reg_base:
-                self.base_vvod = 0
-                self.reg_base_on = 0
+    def sbros_rb(self):
+        self.base_vvod = 0
         self.canv.itemconfig(self.arr_reg_base1, fill='#dddddd')#Вкл стрелки ввода в РА
         self.canv.itemconfig(self.arr_reg_base2, fill='#dddddd')#Вкл стрелки ввода в РА
         self.canv.itemconfig(self.arr_reg_base3, fill='#dddddd')#Вкл стрелки ввода в РА
@@ -921,8 +909,7 @@ class mainWin(Tk):
                 self.canv.itemconfig(self.rest_reg_adr, outline='#FF9E30', width=3)#Рамка Рег-А вкл
                 self.canv.itemconfig(self.arr_vvoda_1, fill='#ED9FB9')#Вкл стрелки ввода в РА
             else:
-                self.btn_reg_adr['text'] = 'ВКЛ\nРег.Адреса'
-                self.sbros_ra(btn)
+                self.sbros_ra()
         elif btn is self.btn_reg_base:
             if self.btn_reg_base['text'] == 'ВКЛ\nРег.Базы':
                 self.btn_reg_base['text'] = 'СБРОС\nРег.Базы'
@@ -933,15 +920,13 @@ class mainWin(Tk):
                 self.canv.itemconfig(self.arr_reg_base3, fill='#ED9FB9')#Вкл стрелки ввода в РА
                 self.canv.itemconfig(self.arr_reg_base4, fill='#ED9FB9')#Вкл стрелки ввода в РА
             else:
-                self.btn_reg_base['text'] = 'ВКЛ\nРег.Базы'
-                self.sbros_rb(btn)
+                self.sbros_rb()
         else:
             if self.btn_ron['text'] == 'ВКЛ\nБуф.Рег.':
                 self.btn_ron['text'] = 'СБРОС\nБуф.Рег.'
                 self.ron.configure(font=('Courier',20,'bold'),fg='#6644ff',bg='#feffbd', state="normal")#Шрифт Вых.Рег
                 self.canv.itemconfig(self.rest_ron, outline='#E347FF',width=3)#Рамка
             else:
-                self.btn_ron['text'] == 'ВКЛ\nБуф.Рег.'
                 self.sbros_ro()
     #Функция ВКЛ вычислителя относительного адреса
     def sum_otnos_adr_on(self):
@@ -1254,11 +1239,6 @@ class mainWin(Tk):
         self.sbros_BHC.configure(state=NORMAL)
         self.btn_loadBHC.configure(text='ПОДТВЕРЖДЕНИЕ\nВВОДА')
         self.sbros_uualu()
-        self.adr_vvod = 0
-        self.used_reg_adr = 0
-        self.reg_adr_on = 0
-        self.base_vvod = 0
-        self.reg_base_on = 0
         self.shiny_off()
     #Функции для смены прерывания
     def switch_int(self, flag):
