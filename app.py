@@ -61,14 +61,18 @@ class mainWin(Tk):
         self.canv = Canvas(self,width=1523,height=784,bg='white')
         self.canv.pack()
         self.razmetka = 1 # определение вида поля ввода команд в БХП
+        self.memory = ['' for _ in range(26)] #spicok command
         self.program = ['' for _ in range(26)] #spicok command
+        self.mask_prog = [0 for _ in range(26)]
         self.sc = 0 #Значение указателя счётчика команд = адрес ячейки
         self.numb_takt = 0  #номер такта
         self.current_comm = '0000000000000000' #текущая ком
         self.adr_vvod = 0 #номер ячейки адреса начальной команды 
         self.used_reg_adr = 0 #переменная для определеегия использрвания рег.адр. или нет
+        self.reg_adr_on = 0
         self.adr_int = 0 #номер ячейки адреса обработчика прерывани 
         self.base_vvod = 0 #Значение рег.баз вручно
+        self.reg_base_on = 0
         self.value_akkum = 0 #Значение акк 
         self.value_reg1 = 0 #1-ое cлагаемое
         self.value_reg2 = 0 #2-ое cлагаемое
@@ -590,10 +594,7 @@ class mainWin(Tk):
                 self.adr_vvod = int(self.reg_adr.get(), base=2)
                 self.used_reg_adr = 1
                 self.reg_adr_on = 1
-                if self.adr_vvod == 0:
-                    mb.showwarning('ОШИБКА ВВОДА', 'ЗНАЧЕНИЕ РЕГ.АДР. ДОЛЖНО БЫТЬ ВВЕДЕНО ДВОИЧНОЕ ЧИСЛО, ОТЛИЧНОЕ ОТ "0"')
-                    return    
-                elif self.adr_vvod > 25:
+                if self.adr_vvod > 25:
                     mb.showwarning('ОШИБКА ВВОДА', 'ЗНАЧЕНИЕ РЕГ.АДР.\nПРЕВЫШАЕТ ДОПУСТИМОЕ ЗНАЧЕНИЕ')
                     return
                 else:
@@ -606,18 +607,11 @@ class mainWin(Tk):
             if self.reg_base['state'] == 'normal':
                 self.base_vvod = int(self.reg_base.get(), base=2)
                 self.reg_base_on = 1
-                if self.base_vvod == 0:
-                    mb.showwarning('ОШИБКА ВВОДА', 'ЗНАЧЕНИЕ РЕГ.БАЗ. ДОЛЖНО БЫТЬ ВВЕДЕНО ДВОИЧНОЕ ЧИСЛО, ОТЛИЧНОЕ ОТ "0"')
-                    return
-                elif self.base_vvod > 15:
-                    mb.showwarning('ОШИБКА ВВОДА', 'ЗНАЧЕНИЕ РЕГ.БАЗ.\nПРЕВЫШАЕТ ДОПУСТИМОЕ ЗНАЧЕНИЕ')
-                    return
-                else:
-                    self.canv.itemconfig(self.rest_reg_base, outline='#aaaaaa', width=3)#Рамка Рег-Б вкл
-                    self.canv.itemconfig(self.arr_reg_base1, fill='#dddddd')#Вкл стрелки ввода в РА
-                    self.canv.itemconfig(self.arr_reg_base2, fill='#dddddd')#Вкл стрелки ввода в РА
-                    self.canv.itemconfig(self.arr_reg_base3, fill='#dddddd')#Вкл стрелки ввода в РА
-                    self.canv.itemconfig(self.arr_reg_base4, fill='#dddddd')#Вкл стрелки ввода в РА
+                self.canv.itemconfig(self.rest_reg_base, outline='#aaaaaa', width=3)#Рамка Рег-Б вкл
+                self.canv.itemconfig(self.arr_reg_base1, fill='#dddddd')#Вкл стрелки ввода в РА
+                self.canv.itemconfig(self.arr_reg_base2, fill='#dddddd')#Вкл стрелки ввода в РА
+                self.canv.itemconfig(self.arr_reg_base3, fill='#dddddd')#Вкл стрелки ввода в РА
+                self.canv.itemconfig(self.arr_reg_base4, fill='#dddddd')#Вкл стрелки ввода в РА
             self.read_text()
             self.check = False
             self.btn_run_prog.configure(state=NORMAL)
@@ -634,13 +628,21 @@ class mainWin(Tk):
             self.sbros_BHC.configure(state=NORMAL)
             self.bhk_off_rect_and_triang()
             self.shiny_off()
-            if self.adr_vvod != 0:
+            for i,command in enumerate(self.program):
+                self.dan[0][i].insert(0, command)
+                if self.mask_prog[i]:
+                    self.dan[0][i].configure(font=('Courier',16,'bold'),fg='#6644ff',bg='white',state='normal',selectbackground='red')
+                else:
+                    self.dan[0][i].configure(font=('Courier',16),bg='#eeeeee',fg='#666666',state='disabled')
+            self.program.clear()
+            self.mask_prog.clear()
+            if self.reg_adr_on != 0:
                 self.btn_reg_adr['text'] = 'СБРОС\nРег.Адреса'
                 self.reg_adr.configure(font=('Courier',18,'bold'), fg='#aa0000', bg='#fffde7',state="normal")
                 self.reg_adr.insert(0,f'{self.adr_vvod:06b}')
                 self.canv.itemconfig(self.rest_reg_adr, outline='#FF9E30', width=3)#Рамка Рег-А вкл
                 self.canv.itemconfig(self.arr_vvoda_1, fill='#ED9FB9')#Вкл стрелки ввода в РА
-            if self.base_vvod != 0:
+            if self.reg_base_on != 0:
                 self.btn_reg_base['text'] = 'СБРОС\nРег.Базы'
                 self.reg_base.configure(font=('Courier',18,'bold'), fg='#aa0000', bg='#fffde7',state="normal")
                 self.reg_base.insert(0, f'{self.base_vvod:04b}')
@@ -682,9 +684,16 @@ class mainWin(Tk):
             self.canv.itemconfig(self.dn_[i], fill='#dddddd')
     #Функция чтения БХК, сохранения в списке(массиве) и валидации введённых данных:
     def read_text(self):
+        self.memory.clear()
         self.program.clear()
+        self.mask_prog.clear()
         for i in range(26):
+            self.memory.append(self.dan[0][i].get())
             self.program.append(self.dan[0][i].get())
+            if self.dan[0][i]['fg'] == '#6644ff':
+                self.mask_prog.append(1)
+            else:
+                self.mask_prog.append(0)
     #ФУНКЦИЯ ЗАПРЕЩЕНИЯ ВВОДА НА ПОЛЯ БХК и рег.адр, рег.базы после подтверждения ввода
     def keep_unchanged_entry_or_fill_only_0_1(self,event, on_entry):
         if self.btn_loadBHC['text'] == 'ПЕРЕЗАГРУЗКА /\nРЕДАКТИРОВАНИЕ БХК':
@@ -693,7 +702,7 @@ class mainWin(Tk):
                 on_entry.insert(0,tmp)
             for i in range(26):
                 if self.dan[0][i] is on_entry:
-                    self.dan[0][i].insert(0, self.program[i])
+                    self.dan[0][i].insert(0, self.memory[i])
                     break
         if self.btn_loadBHC['text'] == 'ПОДТВЕРЖДЕНИЕ\nВВОДА':
             self.read_text()
@@ -705,7 +714,7 @@ class mainWin(Tk):
             for i in range(26):
                 if self.dan[0][i] is on_entry:
                     if event.char not in "01":
-                        self.dan[0][i].insert(0, self.program[i])
+                        self.dan[0][i].insert(0, self.memory[i])
                         mb.showwarning('ОШИБКА ВВОДА', 'ДОЛЖНЫ БЫТЬ ВВЕДЕНЫ ДВОИЧНЫЕ ЧИСЛА, "0" ИЛИ "1".')
                         break
         if self.ron is on_entry:
@@ -755,7 +764,7 @@ class mainWin(Tk):
             self.shc_tkt.config(text='0000',justify=CENTER,font='Courier 18',bg='#F6F6F6',fg='#666666')
     #СБРОС УУ И АЛУ
     def sbros_uualu(self):
-        self.program = ['' for _ in range(26)] #spicok command
+        self.memory = ['' for _ in range(26)] #spicok command
         self.numb_takt = 0  #номер такта
         self.current_comm = '0000000000000000' #текущая ком
         self.sc = 0 #Значение указателя счётчика команд = aадрес ячейки(ССч10)
@@ -870,6 +879,7 @@ class mainWin(Tk):
         if len(args) != 0:
             if args[0] is self.btn_reg_adr:
                 self.adr_vvod = 0
+                self.reg_adr_on = 0
         self.canv.itemconfig(self.arr_sch_com1, fill='#dddddd')
         self.canv.itemconfig(self.arr_vvoda_1, fill='#dddddd')
         self.canv.itemconfig(self.rest_reg_adr, outline='#aaaaaa', width=2)#Рамка Рег-А выкл
@@ -883,6 +893,7 @@ class mainWin(Tk):
         if len(args) != 0:
             if args[0] is self.btn_reg_base:
                 self.base_vvod = 0
+                self.reg_base_on = 0
         self.canv.itemconfig(self.arr_reg_base1, fill='#dddddd')#Вкл стрелки ввода в РА
         self.canv.itemconfig(self.arr_reg_base2, fill='#dddddd')#Вкл стрелки ввода в РА
         self.canv.itemconfig(self.arr_reg_base3, fill='#dddddd')#Вкл стрелки ввода в РА
@@ -1245,7 +1256,9 @@ class mainWin(Tk):
         self.sbros_uualu()
         self.adr_vvod = 0
         self.used_reg_adr = 0
+        self.reg_adr_on = 0
         self.base_vvod = 0
+        self.reg_base_on = 0
         self.shiny_off()
     #Функции для смены прерывания
     def switch_int(self, flag):
@@ -1348,7 +1361,7 @@ class mainWin(Tk):
         if self.current_comm[0:5] == '10000':
             self.sc = int(self.sch_comand['text'], 2)
         self.canv_itcnfg(self.sc)
-        self.current_comm=self.program[self.sc]
+        self.current_comm=self.memory[self.sc]
         self.r_com['text'] = self.current_comm
         self.r_com.configure(font=('Courier',20,'bold'), fg='#6644ff', bg='#feffbd')
         self.sch_comand['text'] = f'{self.sc:06b}'
@@ -1730,7 +1743,7 @@ class mainWin(Tk):
                         self.check = True
                     return
             if self.current_comm[5:8] == '011':
-                kosv_1 = self.program[int(self.current_comm[8:12], base=2)]                       #Считывание адреса
+                kosv_1 = self.memory[int(self.current_comm[8:12], base=2)]                       #Считывание адреса
                 if int(kosv_1,2) > 25:
                     mb.showerror('ОШИБКА', 'ИСПОЛНИТЕЛЬНЫЙ АДРЕС 1-го ОПЕРАНДА\nПРЕВЫШАЕТ ДОПУСТИМОЕ ЗНАЧЕНИЕ')
                     if self.btn_run_prog['text'] == 'СТАРТ':
@@ -1754,7 +1767,7 @@ class mainWin(Tk):
                     if self.btn_run_prog['text'] == 'СТАРТ':
                         self.check = True
                         return
-                self.value_reg1 = self.trans_base2_to_base10(self.program[otnosit_a])
+                self.value_reg1 = self.trans_base2_to_base10(self.memory[otnosit_a])
                 self.canv.itemconfig(self.val_sm_adr, text=f'{otnosit_a:06b}', fill='red')
                 if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                     self.canv.itemconfig(self.ln_shadr_v_ra, fill='#dddddd')      #Стрелка из ША в РА
@@ -1847,7 +1860,7 @@ class mainWin(Tk):
                 self.reg1_on_for_logicNOT()
                 
         if self.current_comm[0:5] in ['00001', '00010', '01010'] and self.current_comm[5:8] in ['010']:    #СЛОЖЕНИЕ или ВЫЧИТ или ОТРИЦ (ЯП) с (РЕГ-1)(прямая адр), преобразование в МДК (ОДНОАДР КОМ) с полем вида адресации
-            self.value_reg2 = self.trans_base2_to_base10(self.program[int(self.current_comm[8:], base=2)])
+            self.value_reg2 = self.trans_base2_to_base10(self.memory[int(self.current_comm[8:], base=2)])
             if self.current_comm[0:5] == '00001':
                 self.trans_to_MDK(self.value_reg2, self.reg2)
                 self.reg1.configure(font=('Courier',18,'bold'),fg='#6644ff',bg='#feffbd')#Активизация Рег-1
@@ -1882,13 +1895,13 @@ class mainWin(Tk):
                 self.canv.itemconfig(self.arr_lin6, fill='#ADADFF')
            
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['010']:    #СЛОЖЕНИЕ, ВЫЧИТАНИЕ, И,ИЛИ,МОД-2 (ПРЯМАЯ АДР) ДВУХАДР
-            self.value_reg1 = self.trans_base2_to_base10(self.program[int(self.current_comm[8:12], base=2)])       #Считывание адреса 1-го операнда
+            self.value_reg1 = self.trans_base2_to_base10(self.memory[int(self.current_comm[8:12], base=2)])       #Считывание адреса 1-го операнда
             self.trans_to_MDK(self.value_reg1, self.reg1)
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.bpk1_and_reg1_on()                  #Активация и запись в Рег-1
 
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['011']:    #СЛОЖЕНИЕ или ВЫЧИТАНИЕ или И,ИЛИ,МОД-2 (КОСВЕННАЯ АДР) ДВУХАДР
-            self.value_reg1 = self.trans_base2_to_base10(self.program[int(self.reg_adr.get(),2)]) 
+            self.value_reg1 = self.trans_base2_to_base10(self.memory[int(self.reg_adr.get(),2)]) 
             self.trans_to_MDK(self.value_reg1, self.reg1)
             if self.btn_run_prog['text'] == 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.reg_adr.insert(0, '000000')
@@ -1906,7 +1919,7 @@ class mainWin(Tk):
                 self.bpk1_and_reg1_on()
 
         if self.current_comm[0:8] == '00101010':    #ПЕРЕСЫЛКА ИЗ ЯП В ВЫХ.РЕГ. (прямая адр)
-            self.value_forward = self.program[int(self.current_comm[8:], base=2)]
+            self.value_forward = self.memory[int(self.current_comm[8:], base=2)]
             self.ron.configure(font=('Courier',20,'bold'),fg='#6644ff',bg='#feffbd', state="normal")
             self.ron.insert(0, self.value_forward)
             self.canv.itemconfig(self.rest_ron, outline='#E347FF',width=3)
@@ -1915,7 +1928,7 @@ class mainWin(Tk):
                 self.canv.itemconfig(self.arr_upr5,fill='#81D885')#Включение упр сигнала к Вых.Рег.
 
         if self.current_comm[0:8] == '00110010':    #ПЕРЕСЫЛКА ИЗ ЯП В РЕГ1 (прямая адр)
-            self.value_forward = self.program[int(self.current_comm[8:], base=2)] #Считывание адреса операнда
+            self.value_forward = self.memory[int(self.current_comm[8:], base=2)] #Считывание адреса операнда
             self.value_reg1 = self.trans_base2_to_base10(self.value_forward)
             self.trans_to_MDK(self.value_reg1, self.reg1)
             self.bpk1_and_reg1_on()          #Активация и запись в Рег-1
@@ -1964,7 +1977,7 @@ class mainWin(Tk):
             tmp = int(self.current_comm[8:], base=2)
             self.dan[0][tmp].configure(font=('Courier',16,'bold'),fg='#6644ff',bg='white',state='normal',selectbackground='red')
             self.dan[0][tmp].insert(0,self.ron.get())
-            self.program[tmp] = self.ron.get()
+            self.memory[tmp] = self.ron.get()
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.canv.itemconfig(self.arr_ron1, fill='#ADADFF')
                 
@@ -2005,7 +2018,7 @@ class mainWin(Tk):
                 self.canv.itemconfig(self.arr_upr1,fill='#dddddd')#Выкл сигн упр Рег-1
                 
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['011']:#СЛОЖЕН,ВЫЧИТ,И,ИЛИ,МОД-2 (КОСВ АДР) ДВУХАДР
-            kosv_2 = self.program[int(self.current_comm[12:], base=2)]#Считывание адреса
+            kosv_2 = self.memory[int(self.current_comm[12:], base=2)]#Считывание адреса
             if int(kosv_2,2) > 25:
                 mb.showerror('ОШИБКА', 'ИСПОЛНИТЕЛЬНЫЙ АДРЕС 1-го ОПЕРАНДА\nПРЕВЫШАЕТ ДОПУСТИМОЕ ЗНАЧЕНИЕ')
                 if self.btn_run_prog['text'] == 'СТАРТ':
@@ -2031,7 +2044,7 @@ class mainWin(Tk):
                 if self.btn_run_prog['text'] == 'СТАРТ':
                     self.check = True
                 return
-            self.value_reg2 = self.trans_base2_to_base10(self.program[otnosit_b])
+            self.value_reg2 = self.trans_base2_to_base10(self.memory[otnosit_b])
             self.canv.itemconfig(self.val_sm_adr, text=f'{otnosit_b:06b}', fill='red')
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.canv.itemconfig(self.rest_reg_adr, outline='#ff8800', width=3)
@@ -2053,7 +2066,7 @@ class mainWin(Tk):
             tmp = int(self.current_comm[8:], base=2)
             self.dan[0][tmp].configure(font=('Courier',16,'bold'),fg='#6644ff',bg='white',state='normal',selectbackground='red')
             self.dan[0][tmp].insert(0,self.trans_to_DIR(self.value_akkum))
-            self.program[tmp] = self.trans_to_DIR(self.value_akkum)
+            self.memory[tmp] = self.trans_to_DIR(self.value_akkum)
          
         if self.current_comm[0:8] == '01000010' or self.current_comm[0:8] == '01001010':    #БЕЗУСЛОВНЫЙ или УСЛОВНЫЙ ПЕРЕХОД (прямая адр)
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
@@ -2113,9 +2126,9 @@ class mainWin(Tk):
 
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['010', '011', '100']:    #СЛОЖЕНИЕ, ВЫЧИТАНИЕ, И, ИЛИ, МОД-2 (ПРЯМАЯ, КОСВ, ОТН АДР) ДВУХАДР
             if self.current_comm[5:8] == '010':
-                self.value_reg2 = self.trans_base2_to_base10(self.program[int(self.current_comm[12:], base=2)])
+                self.value_reg2 = self.trans_base2_to_base10(self.memory[int(self.current_comm[12:], base=2)])
             if self.current_comm[5:8] == '011':
-                self.value_reg2 = self.trans_base2_to_base10(self.program[int(self.reg_adr.get(),2)])
+                self.value_reg2 = self.trans_base2_to_base10(self.memory[int(self.reg_adr.get(),2)])
                 if self.btn_run_prog['text'] == 'ВЫПОЛНИТЬ ЦИКЛ':
                     self.reg_adr.insert(0, '000000')
                 if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
