@@ -111,11 +111,11 @@ class mainWin(Tk):
         #Разметка полей ввода в виде кнопки:
         self.rec1 = self.canv.create_rectangle(87, 2, 165, 25, fill='#ffddaa',width=0)
         self.canv.create_text(99, 13, text='Адрес ЯП',anchor=W, font="Arial 9")
-        self.btn_change_data_format = Button(self,text='     КОп       |   СА    |   А/Д-1   |   А/Д-2   ', font='Arial 9', width=31, height=0, justify='left', bg='#FFC8CC',
+        self.btn_change_data_format = Button(self,text='       КОп        |   СА    |   А/Д-1   |     А/Д-2     ', font='Arial 9', width=31, height=0, anchor='w', bg='#FFC8CC',
                  cursor='top_left_corner', activebackground='#ffccff', borderwidth=0, command=self.change_data_format)
         self.btn_change_data_format.place(x=172, y=2)
-        self.ln_razm1=self.canv.create_line(243, 10, 243, 725, fill='red',width=2)#Линия, отделяющая КОП от ВА
-        self.ln_razm2=self.canv.create_line(283, 10, 283, 725, fill='red',width=2)#Линия, отделяющая А/Д - 1 от А/Д - 2
+        self.ln_razm1=self.canv.create_line(244, 10, 244, 725, fill='red',width=2)#Линия, отделяющая КОП от ВА
+        self.ln_razm2=self.canv.create_line(284, 10, 284, 725, fill='red',width=2)#Линия, отделяющая А/Д - 1 от А/Д - 2
         self.ln_razm4=self.canv.create_line(334, 10, 334, 725, fill='red',width=2)#Линия, отделяющая ВА от А/Д - 1
         #КНОПКИ АКТИВАЦИИ/ДЕЗАКТИВАЦИИ ЯЧЕЕК ПАМЯТИ:
         self.on_button = [None for _ in range(26)]
@@ -545,21 +545,21 @@ class mainWin(Tk):
         global ln_razm3
         self.razmetka += 1
         if self.razmetka==1:
-            self.ln_razm1=self.canv.create_line(256, 10, 256, 725, fill='red',width=2)#Линия, отделяющая КОП от ВА
-            self.ln_razm2=self.canv.create_line(296, 10, 296, 725, fill='red',width=2)#Линия, отделяющая А/Д - 1 от А/Д - 2
-            self.ln_razm4=self.canv.create_line(347, 10, 347, 725, fill='red',width=2)#Линия, отделяющая ВА от А/Д - 1
+            self.ln_razm1=self.canv.create_line(244, 10, 244, 725, fill='red',width=2)#Линия, отделяющая КОП от ВА
+            self.ln_razm2=self.canv.create_line(284, 10, 284, 725, fill='red',width=2)#Линия, отделяющая А/Д - 1 от А/Д - 2
+            self.ln_razm4=self.canv.create_line(334, 10, 334, 725, fill='red',width=2)#Линия, отделяющая ВА от А/Д - 1
             self.canv.delete(ln_razm3)
-            self.btn_change_data_format.config(text='     КОп       |   СА    |   А/Д-1   |   А/Д-2   ', bg='#FFC8CC')
+            self.btn_change_data_format.config(text='       КОп        |   СА    |   А/Д-1   |     А/Д-2     ', bg='#FFC8CC')
         if self.razmetka==2:
             self.canv.delete(self.ln_razm4)
-            self.btn_change_data_format.config(text='   КОп   |   СА    |          А/Д          ', bg='#E1FFC8')
+            self.btn_change_data_format.config(text='       КОп        |   СА    |            А/Д            ', bg='#E1FFC8')
         if self.razmetka==3:
             self.canv.delete(self.ln_razm2)
-            self.btn_change_data_format.config(text='КОп       |                                         ',bg='#CFD5FF')
+            self.btn_change_data_format.config(text='       КОп        |                                     ',bg='#CFD5FF')
         if self.razmetka == 4:
-            ln_razm3=self.canv.create_line(206, 10, 206, 725, fill='red',width=2)#Линия, отделяющая Знаковый разряд
+            ln_razm3=self.canv.create_line(193, 10, 193, 725, fill='red',width=2)#Линия, отделяющая Знаковый разряд
             self.canv.delete(self.ln_razm1)
-            self.btn_change_data_format.config(text=' Зн |                              Данные                      ',bg='#F3C2FF')
+            self.btn_change_data_format.config(text='Зн |                       Данные                       ',bg='#F3C2FF')
             self.razmetka =0 
     #ФУНКЦИИ ВЫБОРА, АКТИВАЦИИ И ДЕЗАКТИВАЦИИ ЯЧЕЕК ПАМЯТИ ДЛЯ ВВОДА ДАНЫХ
     def switch_mem(self, button):
