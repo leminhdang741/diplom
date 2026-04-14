@@ -82,7 +82,8 @@ class mainWin(Tk):
         self.value_save_reg_state ='0000'
         self.value_save_akk = 0
         self.check = False #переменная для управления при режиме "автомат", если True to останов выполнения
-        self.LST_OPER = ['00001', '00010', '00011', '00100', '00101', '00110', '00111', '01000', '01001', '01010', '01011', '01100', '01101', '01110', '01111', '10000', '10001', '10010'] #список операторов
+        self.LST_OPER = ['00001', '00010', '00011', '00100', '00101', '00110', '00111', '01000', '01001', '01010', '01011', '01100', '01101', '01110',
+                         '01111', '10000', '10001', '10010', '10011'] #список операторов
         self.LST_VID_ADDR = ['001', '010', '011', '100'] #список видов адресации
         self.wait_flag = BooleanVar(value=False)
         ####БЛОК ПАМЯТИ   
@@ -174,78 +175,80 @@ class mainWin(Tk):
         self.arr_lin6 = self.canv.create_line(725, 157, 945, 157, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 6')#Стрелска с А2
         self.lin7 = self.canv.create_line(727, 144, 727, 160, fill='#dddddd',width=6)
         #УУ. ДЕШИФРАТОР КОП:
-        self.desh_com = self.canv.create_rectangle(485, 196, 750, 260, fill='#f5f5f5',outline='#aaaaaa',width=2)
-        self.txt24 = self.canv.create_text(612,228,text='ДЕШИФРАТОР КОДА ОПЕРАЦИИ',fill='grey',justify=CENTER,font='Arial 10')
+        self.desh_com = self.canv.create_rectangle(476, 196, 760, 260, fill='#f5f5f5',outline='#aaaaaa',width=2)
+        self.txt24 = self.canv.create_text(620,228,text='ДЕШИФРАТОР КОДА ОПЕРАЦИИ',fill='grey',justify=CENTER,font='Arial 10')
          ##Исходное состояние стрелок дешифратора КОП:
-        self.arrow10 = self.canv.create_line(490, 263, 490, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow11 = self.canv.create_line(505, 263, 505, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow12 = self.canv.create_line(520, 263, 520, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow13 = self.canv.create_line(535, 263, 535, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow14 = self.canv.create_line(550, 263, 550, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow15 = self.canv.create_line(565, 263, 565, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow16 = self.canv.create_line(580, 263, 580, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow17 = self.canv.create_line(595, 263, 595, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow18 = self.canv.create_line(610, 263, 610, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow19 = self.canv.create_line(625, 263, 625, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow20 = self.canv.create_line(640, 263, 640, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow21 = self.canv.create_line(655, 263, 655, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow21a = self.canv.create_line(670, 263, 670, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow21b = self.canv.create_line(685, 263, 685, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow21c = self.canv.create_line(700, 263, 700, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow22a = self.canv.create_line(715, 263, 715, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow22b = self.canv.create_line(730, 263, 730, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
-        self.arrow22c = self.canv.create_line(745, 263, 745, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_1 = self.canv.create_line(483, 263, 483, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_2 = self.canv.create_line(498, 263, 498, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_3 = self.canv.create_line(513, 263, 513, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_4 = self.canv.create_line(528, 263, 528, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_5 = self.canv.create_line(543, 263, 543, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_6 = self.canv.create_line(558, 263, 558, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_7 = self.canv.create_line(573, 263, 573, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_8 = self.canv.create_line(588, 263, 588, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_9 = self.canv.create_line(603, 263, 603, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_10 = self.canv.create_line(618, 263, 618, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_11 = self.canv.create_line(633, 263, 633, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_12 = self.canv.create_line(648, 263, 648, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_13 = self.canv.create_line(663, 263, 663, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_14 = self.canv.create_line(678, 263, 678, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_15 = self.canv.create_line(692, 263, 692, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_16 = self.canv.create_line(708, 263, 708, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_17 = self.canv.create_line(723, 263, 723, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_18 = self.canv.create_line(738, 263, 738, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
+        self.arrowDC_19 = self.canv.create_line(753, 263, 753, 298, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 4')
         #УУ. БЛОК МИКРООПЕРАЦИЙ
-        self.rect23 = self.canv.create_rectangle(483, 300, 753, 458, fill='#f5f5f5',outline='#aaaaaa',width=2)#Прямоугольник, заливка
-        self.arr_rect23 = self.canv.create_line(481, 380, 445, 380, fill='#dddddd',width=14,arrow=LAST,arrowshape='20 20 6')
-        self.txt23 = self.canv.create_text(615, 380, text='БЛОК УПРАВЛЕНИЯ ОПЕРАЦИЯМИ',fill='grey',justify=CENTER, font='Arial 10')
-        self.arr_int_rect23 = self.canv.create_line(783, 365, 755, 365, fill='#dddddd',width=3,arrow=LAST,arrowshape='16 16 6')#Стрелка из контроллера прер
-        self.iz_control_int = Label(self,width=7,text='Кнтр.Пр.',font='Arial 9',fg='#666666',bg='white').place(x=783,y=354)#Надпись к стрелке
-        self.arr_sost = self.canv.create_line(782, 385, 755, 385, fill='#dddddd',width=3,arrow=LAST,arrowshape='16 16 6')#Стрелка из Рег.Сост
-        self.iz_r_sost = Label(self,width=4,text='Рег.С',font='Arial 9',fg='#666666',bg='white').place(x=783,y=374)#Надпись к стрелке
+        self.rect23 = self.canv.create_rectangle(476, 300, 760, 458, fill='#f5f5f5',outline='#aaaaaa',width=2)#Прямоугольник, заливка
+        self.arr_rect23 = self.canv.create_line(474, 380, 445, 380, fill='#dddddd',width=14,arrow=LAST,arrowshape='20 20 6')
+        self.txt23 = self.canv.create_text(620, 380, text='БЛОК УПРАВЛЕНИЯ ОПЕРАЦИЯМИ',fill='grey',justify=CENTER, font='Arial 10')
+        self.arr_int_rect23 = self.canv.create_line(788, 365, 762, 365, fill='#dddddd',width=3,arrow=LAST,arrowshape='16 16 6')#Стрелка из контроллера прер
+        self.iz_control_int = Label(self,width=7,text='Кнтр.Пр.',font='Arial 9',fg='#666666',bg='white').place(x=790,y=354)#Надпись к стрелке
+        self.arr_sost = self.canv.create_line(788, 385, 762, 385, fill='#dddddd',width=3,arrow=LAST,arrowshape='16 16 6')#Стрелка из Рег.Сост
+        self.iz_r_sost = Label(self,width=4,text='Рег.С',font='Arial 9',fg='#666666',bg='white').place(x=790,y=374)#Надпись к стрелке
         self.lb_oper = Label(self,text='',width=28,font='Arial 10',bg='#F6F6F6',fg='#993333',relief=GROOVE,bd=0,anchor=W)#,justify=LEFT
         self.lb_oper.place(x=520,y=317)
         self.lb_adresat = Label(self,text='',width=22,font='Arial 10',bg='#F6F6F6',fg='#993333',relief=GROOVE,bd=0,anchor=W)#,justify=LEFT
         self.lb_adresat.place(x=520,y=337)
         #Номер Команд
-        self.comm_1 = self.canv.create_text(490, 308, text='01',fill="#f5f5f5",font='Arial 6')
-        self.comm_2 = self.canv.create_text(505, 308, text='02',fill="#f5f5f5",font='Arial 6')
-        self.comm_3 = self.canv.create_text(520, 308, text='03',fill='#f5f5f5',font='Arial 6')
-        self.comm_4 = self.canv.create_text(535, 308, text='04',fill='#f5f5f5',font='Arial 6')
-        self.comm_5 = self.canv.create_text(550, 308, text='05',fill='#f5f5f5',font='Arial 6')
-        self.comm_6 = self.canv.create_text(565, 308, text='06',fill='#f5f5f5',font='Arial 6')
-        self.comm_7 = self.canv.create_text(580, 308, text='07',fill='#f5f5f5',font='Arial 6')
-        self.comm_8 = self.canv.create_text(595, 308, text='08',fill='#f5f5f5',font='Arial 6')
-        self.comm_9 = self.canv.create_text(610, 308, text='09',fill='#f5f5f5',font='Arial 6')
-        self.comm_10 = self.canv.create_text(625, 308, text='10',fill='#f5f5f5',font='Arial 6')
-        self.comm_11 = self.canv.create_text(640, 308, text='11',fill='#f5f5f5',font='Arial 6')
-        self.comm_12 = self.canv.create_text(655, 308, text='12',fill='#f5f5f5',font='Arial 6')
-        self.comm_13 = self.canv.create_text(670, 308, text='13',fill='#f5f5f5',font='Arial 6')
-        self.comm_14 = self.canv.create_text(685, 308, text='14',fill='#f5f5f5',font='Arial 6')
-        self.comm_15 = self.canv.create_text(700, 308, text='15',fill='#f5f5f5',font='Arial 6')
-        self.comm_16 = self.canv.create_text(715, 308, text='16',fill='#f5f5f5',font='Arial 6')
-        self.comm_17 = self.canv.create_text(730, 308, text='17',fill='#f5f5f5',font='Arial 6')
-        self.comm_18 = self.canv.create_text(745, 308, text='18',fill='#f5f5f5',font='Arial 6')
+        self.comm_1 = self.canv.create_text(483, 308, text='01',fill="#f5f5f5",font='Arial 6')
+        self.comm_2 = self.canv.create_text(498, 308, text='02',fill="#f5f5f5",font='Arial 6')
+        self.comm_3 = self.canv.create_text(513, 308, text='03',fill='#f5f5f5',font='Arial 6')
+        self.comm_4 = self.canv.create_text(528, 308, text='04',fill='#f5f5f5',font='Arial 6')
+        self.comm_5 = self.canv.create_text(543, 308, text='05',fill='#f5f5f5',font='Arial 6')
+        self.comm_6 = self.canv.create_text(558, 308, text='06',fill='#f5f5f5',font='Arial 6')
+        self.comm_7 = self.canv.create_text(573, 308, text='07',fill='#f5f5f5',font='Arial 6')
+        self.comm_8 = self.canv.create_text(588, 308, text='08',fill='#f5f5f5',font='Arial 6')
+        self.comm_9 = self.canv.create_text(603, 308, text='09',fill='#f5f5f5',font='Arial 6')
+        self.comm_10 = self.canv.create_text(618, 308, text='10',fill='#f5f5f5',font='Arial 6')
+        self.comm_11 = self.canv.create_text(633, 308, text='11',fill='#f5f5f5',font='Arial 6')
+        self.comm_12 = self.canv.create_text(648, 308, text='12',fill='#f5f5f5',font='Arial 6')
+        self.comm_13 = self.canv.create_text(663, 308, text='13',fill='#f5f5f5',font='Arial 6')
+        self.comm_14 = self.canv.create_text(678, 308, text='14',fill='#f5f5f5',font='Arial 6')
+        self.comm_15 = self.canv.create_text(693, 308, text='15',fill='#f5f5f5',font='Arial 6')
+        self.comm_16 = self.canv.create_text(708, 308, text='16',fill='#f5f5f5',font='Arial 6')
+        self.comm_17 = self.canv.create_text(723, 308, text='17',fill='#f5f5f5',font='Arial 6')
+        self.comm_18 = self.canv.create_text(738, 308, text='18',fill='#f5f5f5',font='Arial 6')
+        self.comm_19 = self.canv.create_text(753, 308, text='19',fill='#f5f5f5',font='Arial 6')
         #УУ. ДЕШИФРАТОР СЧЕТЧИКА ТАКТОВ:
-        self.rect22 = self.canv.create_rectangle(485, 500, 746, 564, fill='#f5f5f5',outline='#aaaaaa',width=2)#ДЕШИФРАТОР СЧЁТЧИКА ТАКТОВ
-        self.txt22 = self.canv.create_text(615, 530, text='ДЕШИФРАТОР СЧЁТЧИКА ТАКТОВ',fill='grey',justify=CENTER, font='Arial 10')
+        self.rect22 = self.canv.create_rectangle(488, 500, 748, 564, fill='#f5f5f5',outline='#aaaaaa',width=2)#ДЕШИФРАТОР СЧЁТЧИКА ТАКТОВ
+        self.txt22 = self.canv.create_text(618, 530, text='ДЕШИФРАТОР СЧЁТЧИКА ТАКТОВ',fill='grey',justify=CENTER, font='Arial 10')
         #УУ. Стрелки дешифратора счётчика тактов:
         self.arrow1 = self.canv.create_line(500, 495, 500, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow2 = self.canv.create_line(533, 495, 533, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow3 = self.canv.create_line(566, 495, 566, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow4 = self.canv.create_line(599, 495, 599, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow5 = self.canv.create_line(632, 495, 632, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow6 = self.canv.create_line(665, 495, 665, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow7 = self.canv.create_line(698, 495, 698, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
-        self.arrow8 = self.canv.create_line(731, 495, 731, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow2 = self.canv.create_line(534, 495, 534, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow3 = self.canv.create_line(568, 495, 568, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow4 = self.canv.create_line(602, 495, 602, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow5 = self.canv.create_line(636, 495, 636, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow6 = self.canv.create_line(670, 495, 670, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow7 = self.canv.create_line(704, 495, 704, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
+        self.arrow8 = self.canv.create_line(738, 495, 738, 460, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 8')
         self.num_1 = self.canv.create_text(500, 444, text='1',fill="#f5f5f5",font='Arial 12')
-        self.num_2 = self.canv.create_text(533, 444, text='2',fill='#f5f5f5',font='Arial 12')
-        self.num_3 = self.canv.create_text(566, 444, text='3',fill='#f5f5f5',font='Arial 12')
-        self.num_4 = self.canv.create_text(599, 444, text='4',fill='#f5f5f5',font='Arial 12')
-        self.num_5 = self.canv.create_text(632, 444, text='5',fill='#f5f5f5',font='Arial 12')
-        self.num_6 = self.canv.create_text(665, 444, text='6',fill='#f5f5f5',font='Arial 12')
-        self.num_7 = self.canv.create_text(698, 444, text='7',fill='#f5f5f5',font='Arial 12')
-        self.num_8 = self.canv.create_text(731, 444, text='8',fill='#f5f5f5',font='Arial 12')
+        self.num_2 = self.canv.create_text(534, 444, text='2',fill='#f5f5f5',font='Arial 12')
+        self.num_3 = self.canv.create_text(568, 444, text='3',fill='#f5f5f5',font='Arial 12')
+        self.num_4 = self.canv.create_text(602, 444, text='4',fill='#f5f5f5',font='Arial 12')
+        self.num_5 = self.canv.create_text(636, 444, text='5',fill='#f5f5f5',font='Arial 12')
+        self.num_6 = self.canv.create_text(670, 444, text='6',fill='#f5f5f5',font='Arial 12')
+        self.num_7 = self.canv.create_text(704, 444, text='7',fill='#f5f5f5',font='Arial 12')
+        self.num_8 = self.canv.create_text(738, 444, text='8',fill='#f5f5f5',font='Arial 12')
         #УУ. ОТОБРАЖЕНИЕ СЧЁТЧИКА ТАКТОВ:
         self.shc = Label(self, text='Сч.Т.',font='Arial 10',bg='white',fg='#616161')
         self.shc.place(x=540,y=616)
@@ -276,7 +279,7 @@ class mainWin(Tk):
         self.btn_run_prog.bind("<Leave>", lambda event:on_leave(event, self.btn_run_prog))
         #УУ. СЧЁТЧИК КОМАНД:
         self.arr_sch_com1 = self.canv.create_line(850, 405, 850, 305, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 6')#Стрелка из рег Адр в Сч ком 
-        self.line_sch_com2 = self.canv.create_line(755, 336, 823, 336, fill='#dddddd',width=6)#Стрелка из УУ в СчКом
+        self.line_sch_com2 = self.canv.create_line(763, 336, 823, 336, fill='#dddddd',width=6)#Стрелка из УУ в СчКом
         self.arr_sch_com2 = self.canv.create_line(820, 334, 820, 304, fill='#dddddd',width=6,arrow=LAST,arrowshape='20 20 6')#Стрелка из УУ в СчКом
         self.arr_sch_com3 = self.canv.create_line(910, 287, 947, 287, fill='#dddddd',width=8,arrow=LAST,arrowshape='20 20 6')#Стрелка из СчКом в АдрШин
         self.rest_sch_com = self.canv.create_rectangle(787,269,907,303, outline='#aaaaaa',width=2)#Рамка СчКом
@@ -338,13 +341,13 @@ class mainWin(Tk):
         self.btn_reg_base.bind("<Enter>", lambda event:on_enter(event, self.btn_reg_base)) # Вызов функции изменения цвета кнопки при наведении на неё указателя мыши 
         self.btn_reg_base.bind("<Leave>", lambda event:on_leave(event, self.btn_reg_base))
         # Исходное состояние стрелок дешифратора КОП:
-        self.arrow_DC = [self.arrow10, self.arrow11, self.arrow12, self.arrow13, self.arrow14, self.arrow15, self.arrow16, self.arrow17, self.arrow18, self.arrow19,
-        self.arrow20, self.arrow21, self.arrow21a, self.arrow21b, self.arrow21c, self.arrow22a, self.arrow22b, self.arrow22c]
+        self.arrow_DC = [self.arrowDC_1, self.arrowDC_2, self.arrowDC_3, self.arrowDC_4, self.arrowDC_5, self.arrowDC_6, self.arrowDC_7, self.arrowDC_8, self.arrowDC_9, self.arrowDC_10,
+        self.arrowDC_11, self.arrowDC_12, self.arrowDC_13, self.arrowDC_14, self.arrowDC_15, self.arrowDC_16, self.arrowDC_17, self.arrowDC_18, self.arrowDC_19]
         # Исходное состояние стрелок тактов
         self.arrow_takt = [self.arrow1, self.arrow2, self.arrow3, self.arrow4, self.arrow5, self.arrow6, self.arrow7, self.arrow8]
         self.nb_takt = [self.num_1, self.num_2, self.num_3, self.num_4, self.num_5, self.num_6, self.num_7, self.num_8]
         self.nb_comm = [self.comm_1, self.comm_2, self.comm_3, self.comm_4, self.comm_5, self.comm_6, self.comm_7, self.comm_8, self.comm_9,
-                        self.comm_10, self.comm_11, self.comm_12, self.comm_13, self.comm_14, self.comm_15, self.comm_16, self.comm_17, self.comm_18]
+                        self.comm_10, self.comm_11, self.comm_12, self.comm_13, self.comm_14, self.comm_15, self.comm_16, self.comm_17, self.comm_18, self.comm_19]
     def createBALU(self):
         #АЛУ. БПК:
         self.rest_BPK1 = self.canv.create_rectangle(1098,72,1368,112,fill='#f5f5f5', outline='#aaaaaa',width=2)
@@ -411,7 +414,7 @@ class mainWin(Tk):
         #Дешифратор нулевого результата
         self.dsh_nul = self.canv.create_polygon((1050,447),(1220,447),(1195,477),(1078,477),fill='#f5f5f5',outline='#aaaaaa',width=2)
         self.txt_dsh_nul = self.canv.create_text(1136,461,text='Дш."0"',fill='grey',justify=CENTER,font='Arial 12')
-        self.ln_dsh_in1 = self.canv.create_line(1220, 404, 1220, 424, fill='#dddddd',width=3)
+        self.ln_dsh_in1 = self.canv.create_line(1220, 395, 1220, 426, fill='#dddddd',width=3)
         self.ln_dsh_in2 = self.canv.create_line(1136, 424, 1220, 424, fill='#dddddd',width=3)
         self.arr_dsh_in = self.canv.create_line(1137, 424, 1137, 446, fill='#dddddd',width=3,arrow=LAST,arrowshape='16 16 6')
         self.ln_dsh_out1 = self.canv.create_line(1136, 478, 1136, 487, fill='#dddddd',width=3)
@@ -1045,7 +1048,8 @@ class mainWin(Tk):
         self.canv.itemconfig(self.arr_dsh_in, fill='#E347FF')         #Активизация стрелки в Дш."0"
         self.canv.itemconfig(self.ln_dsh_out1, fill='#E347FF')        #Активизация стрелки из Дш."0" в Рег.Сост
         self.canv.itemconfig(self.ln_dsh_out2, fill='#E347FF')        #Активизация стрелки из Дш."0" в Рег.Сост
-        self.canv.itemconfig(self.arr_dsh_out, fill='#E347FF')        #Активизация стрелки из Дш."0" в Рег.Сост
+        self.canv.itemconfig(self.arr_dsh_out, fill='#E347FF')       #Активизация стрелки из Дш."0" в Рег.Сост
+        self.canv.itemconfig(self.ln_akkum_out1, fill='#E347FF')       #Активизация стрелки из Дш."0" в Рег.Сост
         self.r_sost.configure(font=('Courier',18,'bold'),fg='#6644ff',bg='#feffbd')#Активизация Рег.С (поле)
         self.canv.itemconfig(self.rest_r_sost, outline='#E347FF',width=3)#Активизация Рег.С(рамка)
     #Функция выключения триггера знака, сумматора по модулю-2 и дешифратора нулевого результата:
@@ -1065,6 +1069,7 @@ class mainWin(Tk):
         self.canv.itemconfig(self.ln_dsh_out1, fill='#dddddd')        #Выкл стрелки из Дш."0" в Рег.Сост
         self.canv.itemconfig(self.ln_dsh_out2, fill='#dddddd')        #Выкл стрелки из Дш."0" в Рег.Сост
         self.canv.itemconfig(self.arr_dsh_out, fill='#dddddd')        #Выкл стрелки из Дш."0" в Рег.Сост
+        self.canv.itemconfig(self.ln_akkum_out1, fill='#dddddd')        
     #Функция выключения Рег.Сост:
     def r_sost_off(self):
         self.r_sost.configure(font='Courier 18',text='0000',fg='#666666',bg='#F6F6F6')#Выкл Рег.С (рамка)
@@ -1106,6 +1111,22 @@ class mainWin(Tk):
         self.canv.itemconfig(self.arr_upr4b,fill='#81D885')           #Сигн упр БПК-2
         self.canv.itemconfig(self.rest_BPK2, fill='#FFDE91')          #Активизация БПК-1(заливка)
         self.canv.itemconfig(self.txt_BPK2, fill='#993333')           #Активизация БПК-1(текст)
+    #Функция активизации стрелки из АКК в РЕГ-1:
+    def arrow_akk_to_reg1_on(self):
+        self.canv.itemconfig(self.line_ptrenos1, fill='#ADADFF')            #Стрелка из Аккуммулятора
+        self.canv.itemconfig(self.ln_akkum_out1, fill='#ADADFF')      #Стрелка из Аккуммулятора
+        self.canv.itemconfig(self.line_ptrenos2a, fill='#ADADFF')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos3, fill='#ADADFF')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos4, fill='#ADADFF')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos5, fill='#ADADFF')      #Стрелка из Аккуммулятора в рег1
+    #Функция дезактивизации стрелки из АКК в РЕГ-1:
+    def arrow_akk_to_reg1_off(self):
+        self.canv.itemconfig(self.line_ptrenos1, fill='#dddddd')            #Стрелка из Аккуммулятора
+        self.canv.itemconfig(self.ln_akkum_out1, fill='#dddddd')      #Стрелка из Аккуммулятора
+        self.canv.itemconfig(self.line_ptrenos2a, fill='#dddddd')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos3, fill='#dddddd')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos4, fill='#dddddd')      #Стрелка из Аккуммулятора в рег1
+        self.canv.itemconfig(self.line_ptrenos5, fill='#dddddd')      #Стрелка из Аккуммулятора в рег1
     #Функция выключения стрелок из аккумулятора в БПК-2:
     def arrows_akkum_bpk2_off(self):
         self.canv.itemconfig(self.arr_akk, fill='#dddddd')            #Стрелка из Аккуммулятора
@@ -1410,7 +1431,7 @@ class mainWin(Tk):
                 self.btn_run_prog.configure(state=DISABLED)
                 self.lb_oper.config(text='Операция:  Останов')
                 if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
-                    self.canv.itemconfig(self.arrow21c, fill='#91E3A6')
+                    self.canv.itemconfig(self.arrowDC_15, fill='#91E3A6')
                     self.canv.itemconfig(self.comm_15, fill='#993333')
                     self.canv.itemconfig(self.arrow1, fill='#cccccc')             #Предыдущая стрелка Деш тактов
                     self.canv.itemconfig(self.arrow2, fill='#ff8800')             #Очередная стрелка деш тактов
@@ -1450,7 +1471,7 @@ class mainWin(Tk):
                 self.dan_entry[24].insert(0, tmp)
         
         if self.current_comm[0:5] == '00001':   #'00001' - Сложение с содерж АКК ОДНОАДР КОМ 
-            self.canv.itemconfig(self.arrow10, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_1, fill='#91E3A6')
             self.canv.itemconfig(self.comm_1, fill='#993333')
             if self.current_comm[5:8] == '001':
                 self.lb_oper.config(text='Операция:  (Рег-1) + Д')
@@ -1466,7 +1487,7 @@ class mainWin(Tk):
                 return
             
         if self.current_comm[0:5] == '00010':   #'00010' - Вычитанние из содерж АКК ОДНОАДР КОМ
-            self.canv.itemconfig(self.arrow11, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_2, fill='#91E3A6')
             self.canv.itemconfig(self.comm_2, fill='#993333')
             if self.current_comm[5:8] == '001':
                 self.lb_oper.config(text='Операция:  (Рег-1) - Д')
@@ -1482,17 +1503,17 @@ class mainWin(Tk):
                 return
             
         if self.current_comm[0:5] == '00011':   #'00011' - Сложение ДВУХАДР КОМ
-            self.canv.itemconfig(self.arrow12, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_3, fill='#91E3A6')
             self.canv.itemconfig(self.comm_3, fill='#993333')
             self.com_2_addr(self.current_comm[0:5])
             
         if self.current_comm[0:5] == '00100':   #'00100' - Вычитание ДВУХАДР КОМ
-            self.canv.itemconfig(self.arrow13, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_4, fill='#91E3A6')
             self.canv.itemconfig(self.comm_4, fill='#993333')
             self.com_2_addr(self.current_comm[0:5])
             
         if self.current_comm[0:5] == '00101':   #'00101' - Пересылка из ЯП в Вых.Рег.
-            self.canv.itemconfig(self.arrow14, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_5, fill='#91E3A6')
             self.canv.itemconfig(self.comm_5, fill='#993333')
             if self.current_comm[5:8] == '010':
                 self.lb_oper.config(text='Операция:  (А) -> Вых.Рег')
@@ -1504,8 +1525,8 @@ class mainWin(Tk):
                     self.check = True   
                 return
             
-        if self.current_comm[0:5] == '00110':                          #'00110' - Пересылка из ЯП в РЕГ-1 !!!НУЖНО ДОБАВИТЬ СТРЕЛКУ ОПЕРАЦИИ!!!!!
-            self.canv.itemconfig(self.arrow15, fill='#91E3A6')
+        if self.current_comm[0:5] == '00110':                          #'00110' - Пересылка из ЯП в РЕГ-1 !!
+            self.canv.itemconfig(self.arrowDC_6, fill='#91E3A6')
             self.canv.itemconfig(self.comm_6, fill='#993333')
             if self.current_comm[5:8] == '010':
                 self.lb_oper.config(text='Операция:  (А) -> Рег-1')
@@ -1518,7 +1539,7 @@ class mainWin(Tk):
                 return
             
         if self.current_comm[0:5] == '00111':                          #'00111' - Пересылка из АККУМУЛЯТОРА в ЯП
-            self.canv.itemconfig(self.arrow16, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_7, fill='#91E3A6')
             self.canv.itemconfig(self.comm_7, fill='#993333')
             if self.current_comm[5:8] == '010':
                 self.lb_oper.config(text='Операция:  (Акк) -> А')
@@ -1532,7 +1553,7 @@ class mainWin(Tk):
             
         if self.current_comm[0:5] == '01000':                          #'01000' - Безусловный переход
             self.sch_comand['text'] = '000000'
-            self.canv.itemconfig(self.arrow17, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_8, fill='#91E3A6')
             self.canv.itemconfig(self.comm_8, fill='#993333')
             self.canv.itemconfig(self.line_sch_com2, fill='#91E3A6')
             self.canv.itemconfig(self.arr_sch_com2, fill='#91E3A6')
@@ -1549,7 +1570,7 @@ class mainWin(Tk):
                 return
             
         if self.current_comm[0:5] == '01001':                          #'01001' - Условный переход
-            self.canv.itemconfig(self.arrow18, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_9, fill='#91E3A6')
             self.canv.itemconfig(self.comm_9, fill='#993333')
             if self.current_comm[5:8] == '010':
                 self.lb_oper.config(text='Операция:  УП -> А')
@@ -1567,7 +1588,7 @@ class mainWin(Tk):
             self.canv.itemconfig(self.arr_sch_com2, fill='#91E3A6')
             
         if self.current_comm[0:5] == '01010':                          #'01010' - отрицание
-            self.canv.itemconfig(self.arrow19, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_10, fill='#91E3A6')
             self.canv.itemconfig(self.comm_10, fill='#993333')
             if self.current_comm[5:8] == '001':
                 self.lb_oper.config(text='Операция:  not Д')
@@ -1583,17 +1604,17 @@ class mainWin(Tk):
                 return
             
         if self.current_comm[0:5] == '01011':                          #'01011' - логическое "И"
-            self.canv.itemconfig(self.arrow20, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_11, fill='#91E3A6')
             self.canv.itemconfig(self.comm_11, fill='#993333')
             self.com_2_addr(self.current_comm[0:5])
             
         if self.current_comm[0:5] == '01100':                          #'01100' - логическое "ИЛИ"
-            self.canv.itemconfig(self.arrow21, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_12, fill='#91E3A6')
             self.canv.itemconfig(self.comm_12, fill='#993333')
             self.com_2_addr(self.current_comm[0:5])
             
         if self.current_comm[0:5] == '01101':                          #'01101' - сложение по модулю-2
-            self.canv.itemconfig(self.arrow21a, fill='#91E3A6')
+            self.canv.itemconfig(self.arrowDC_13, fill='#91E3A6')
             self.canv.itemconfig(self.comm_13, fill='#993333')
             self.com_2_addr(self.current_comm[0:5])
             
@@ -1605,7 +1626,7 @@ class mainWin(Tk):
                     self.check = True
                 return
             else:
-                self.canv.itemconfig(self.arrow21b, fill='#91E3A6')
+                self.canv.itemconfig(self.arrowDC_14, fill='#91E3A6')
                 self.canv.itemconfig(self.comm_14, fill='#993333')
                 self.lb_oper.config(text='Операция:  (Акк) -> Вых.Рег')
                 
@@ -1617,7 +1638,7 @@ class mainWin(Tk):
                     self.check = True
                 return
             else:
-                self.canv.itemconfig(self.arrow22a, fill='#91E3A6')
+                self.canv.itemconfig(self.arrowDC_16, fill='#91E3A6')
                 self.canv.itemconfig(self.comm_16, fill='#993333')
                 self.lb_oper.config(text='Операция:(А24) -> PC, Рег.С')
                 self.lb_adresat.config(text='               (A25) -> (Акк)')
@@ -1632,14 +1653,14 @@ class mainWin(Tk):
                 tmp = '00' + f'{self.value_save_sc:06b}' + '00000000'
                 self.dan_entry[24].configure(font=('Courier',16,'bold'),fg='#6644ff',bg='white',state='normal',selectbackground='red')
                 self.dan_entry[24].insert(0,tmp)
-                self.canv.itemconfig(self.arrow22b, fill='#91E3A6')
+                self.canv.itemconfig(self.arrowDC_17, fill='#91E3A6')
                 self.canv.itemconfig(self.comm_17, fill='#993333')
                 self.lb_oper.config(text='Операция:PC, Рег.С -> (A24)')
                 self.lb_adresat.config(text='               (Акк) -> (A25)')
         
         if self.current_comm[0:5] == '10010':                      #'10010' - Пересыл из вых.рег. в ЯП
             if self.current_comm[5:8] == '010':
-                self.canv.itemconfig(self.arrow22c, fill='#91E3A6')
+                self.canv.itemconfig(self.arrowDC_18, fill='#91E3A6')
                 self.canv.itemconfig(self.comm_18, fill='#993333')
                 self.lb_oper.config(text='Операция: Вых.Рег -> (A)')
                 self.lb_adresat.config(text='Адресация: (А) = Д')
@@ -1649,6 +1670,18 @@ class mainWin(Tk):
                 if self.btn_run_prog['text'] == 'СТАРТ':
                     self.check = True
                 return
+            
+        if self.current_comm[0:5] == '10011':
+            if self.current_comm[5:] != '00000000000':
+                self.btn_run_prog.configure(state=DISABLED)
+                mb.showerror('ОШИБКА', 'НЕВЕРНАЯ КОМАНДА!')
+                if self.btn_run_prog['text'] == 'СТАРТ':
+                    self.check = True
+                return
+            else:
+                self.canv.itemconfig(self.arrowDC_19, fill='#91E3A6')
+                self.canv.itemconfig(self.comm_19, fill='#993333')
+                self.lb_oper.config(text='Операция:  (Акк) -> (Рег-1)')
             
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['100']:#СЛОЖ,ВЫЧ,И,ИЛИ,МОД-2 (ОТН адр) ДВУХАДР
             self.reg_adr.configure(font=('Courier',18,'bold'), fg='#aa0000', bg='#fffde7',state="normal")#Активизация РА
@@ -1803,11 +1836,15 @@ class mainWin(Tk):
                 self.r_sost.configure(font=('Courier',18,'bold'),fg='#6644ff',bg='#feffbd')#Активизация Рег.С (поле)
                 self.canv.itemconfig(self.rest_r_sost, outline='#E347FF',width=3)#Активизация Рег.С(рамка)
         
-        if self.current_comm == '1000100000000000':                                   #хранение состояния
+        if self.current_comm == '1000100000000000':                                   #'10001' - хранение состояния
             self.dan_entry[24]['state'] = 'normal'
             tmp = self.dan_entry[24].get()[0:8] + '0000' + self.value_save_reg_state
             self.dan_entry[24].insert(0, tmp)
             self.r_sost_off()
+                
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
+            if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':    
+                self.canv.itemconfig(self.arr_upr4,fill='#81D885')                                   
                 
         self.canv.itemconfig(self.arr_iz_reg_base, fill='#dddddd')
         if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':  
@@ -1960,7 +1997,18 @@ class mainWin(Tk):
             self.memory[tmp] = self.ron.get()
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.canv.itemconfig(self.arr_ron1, fill='#ADADFF')
-                
+        
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
+            self.reg1.configure(font=('Courier',18,'bold'),fg='#6644ff',bg='#feffbd')#Активизация Рег-1
+            self.canv.itemconfig(self.rest_reg1, outline='#E347FF',width=3)#Выделение рамки Рег-1
+            self.value_reg1 = self.value_akkum
+            self.value_akkum = 0
+            self.reg1['text'] = f'{self.value_reg1:017b}'
+            if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':    
+                self.arrow_akk_to_reg1_on()
+                self.canv.itemconfig(self.arr_upr4,fill='#dddddd')
+                self.canv.itemconfig(self.arr_upr1,fill='#81D885')            #Сигн упр Рег-1
+          
         if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
             self.canv.itemconfig(self.lin2, fill='#dddddd')           #Выборка операнда из А1
             if self.current_comm[0:8] not in ['00100001', '00011001', '01011001', '01100001', '01101001'] :
@@ -2081,6 +2129,13 @@ class mainWin(Tk):
             if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
                 self.canv.itemconfig(self.arr_ron1, fill='#dddddd')
         
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
+            if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':    
+                self.arrow_akk_to_reg1_off()
+                self.canv.itemconfig(self.arr_upr1,fill='#dddddd')            #Сигн упр Рег-1
+                self.akkum.configure(text='00000000000000000',font='Courier 20',fg='#666666',bg='#F6F6F6')
+                self.canv.itemconfig(self.rest_akkum, outline='#aaaaaa',width=2)
+                
         if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
             self.canv.itemconfig(self.arrow4,fill='#cccccc')
             self.canv.itemconfig(self.arrow5,fill='#ff8800')
@@ -2160,6 +2215,8 @@ class mainWin(Tk):
         
         if self.current_comm[0:5] == '10010':       #Пересыл из вых.рег в ЯП
             pass
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
+            pass
         
         if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
             self.canv.itemconfig(self.lin7, fill='#dddddd')
@@ -2209,6 +2266,8 @@ class mainWin(Tk):
             pass
         
         if self.current_comm[0:5] == '10010':       #Пересыл из вых.рег в ЯП
+            pass
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
             pass
         
         if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':
@@ -2266,6 +2325,8 @@ class mainWin(Tk):
             self.switch_int('1')
         
         if self.current_comm[0:5] == '10010':       #Пересыл из вых.рег в ЯП
+            pass
+        if self.current_comm[0:8] == '10011000':                          #'01011' - Пересыл из Аккумулятора в Рег-1
             pass
         
         self.numb_takt = 0
@@ -2335,4 +2396,3 @@ class mainWin(Tk):
 app = mainWin()
 app.mainloop()
 
-#new commit
