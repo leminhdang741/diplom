@@ -121,7 +121,8 @@ class mainWin(Tk):
         #КНОПКИ АКТИВАЦИИ/ДЕЗАКТИВАЦИИ ЯЧЕЕК ПАМЯТИ:
         self.on_button = [None for _ in range(26)]
         for i in range(26):
-            self.on_button[i] = Button(self,width=8,text=f'{i:06b}',bg='#eeeeee',fg='#555555',font=('Courier',11,'bold'),borderwidth=0, command=lambda i=i: self.switch_mem(self.on_button[i]))
+            self.on_button[i] = Button(self,width=8,text=f'{i:06b}',bg='#eeeeee',fg='#555555',font=('Courier',11,'bold'),
+                                       borderwidth=0, command=lambda i=i: self.switch_mem(self.on_button[i]))
             self.on_button[i].place(x=87, y=27+i*27)
         #Исходные значения областей выделения ЯП:
         self.rect = [None for _ in range(26)]
@@ -1097,7 +1098,7 @@ class mainWin(Tk):
     def write_in_r_sost(self):
         if self.value_akkum > 0:                       #Условие для установки знач Рег.Сост. при полож-ом рез-те.
             self.r_sost['text'] = '0010'             #Установка значения Рег.Сост. при положительном результате.
-        if self.value_akkum < 0:                       #Условие для установки знач Рег.Сост. при отриц-м рез-те.
+        elif self.value_akkum < 0:                       #Условие для установки знач Рег.Сост. при отриц-м рез-те.
             self.r_sost['text'] = '0100'             #Установка знач Рег.Сост. при отриц-рез-те.
         else:                                           #Условие для установки знач Рег.Сост. при нулевом рез-те.
             self.r_sost['text'] = '0001'            #Установка значения Рег.Сост. при нулевом результате.
@@ -2288,6 +2289,7 @@ class mainWin(Tk):
         if self.current_comm[0:5] in ['00011', '00100', '01011', '01100', '01101'] and self.current_comm[5:8] in ['010', '011', '100']:    #СЛОЖЕН или ВЫЧИТ,лог."И",лог."ИЛИ",слож.МОД-2 (ПРЯМАЯ или КОСВ ИЛИ ОТН) ДВУХАДР
             self.summ_and_akk_off()                          #Выкл сумматора и аккумулятора
             self.dsh0_and_regsost_on()                       #Активизация Дш"0" и Рег.Сост
+            print(self.value_akkum)
             self.write_in_r_sost()                           #Запись в регистр состояния
             self.sign_rsost_in_uu()                          #Сигнал из Рег.Сост в УУ
             self.off_arr_deshifr()

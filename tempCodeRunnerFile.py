@@ -1,2 +1,2 @@
-
-            if self.btn_run_prog['text'] != 'ВЫПОЛНИТЬ ЦИКЛ':    
+self.on_button[i] = Button(self,width=8,text=f'{i:06b}',bg='#eeeeee',fg='#555555',font=('Courier',11,'bold'),
+                                       borderwidth=0, command=lambda i=i: self.switch_mem(self.on_button[i]))
