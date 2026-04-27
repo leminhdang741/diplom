@@ -57,7 +57,7 @@ class mainWin(Tk):
         y = int((h-784)/2)
         self.geometry('1523x784+{}+{}'.format(x, y))
         self.configure(bg='white')
-        # self.iconbitmap("images.ico")
+        self.iconbitmap("images.ico")
         self.canv = Canvas(self,width=1523,height=784,bg='white')
         self.canv.pack()
         self.razmetka = 1 # определение вида поля ввода команд в БХП
